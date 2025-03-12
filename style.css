@@ -61,7 +61,10 @@ header,
 header {
   justify-content: space-around;
   align-items: center;
-  height: 100px;
+  height: 80px;
+  background-color: #31363F;
+  margin: 32px 80px;
+  border-radius: 80px;
 }
 
 .nav-links {
