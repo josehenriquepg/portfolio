@@ -25,6 +25,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Preservar o link anterior do currículo
+        run: cp dist/Jose-Henrique-Dev-Curriculo.pdf dist/Curriculo.pdf
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

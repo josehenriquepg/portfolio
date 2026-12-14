@@ -11,7 +11,7 @@ export const data = {
   "status": available ? "Disponível para novos projetos e oportunidades" : "Indisponível para novas oportunidades",
   "summary": "Meu foco é o back-end com Java e Spring Boot. Desenvolvo APIs e integrações que conectam sistemas de gestão e automatizam a validação de notas fiscais.",
   "photo": "",
-  "resume": "Curriculo.pdf",
+  "resume": "Jose-Henrique-Dev-Curriculo.pdf",
   "email": "josehenriquepgomes@gmail.com",
   "github": "https://github.com/josehenriquepg",
   "linkedin": "https://www.linkedin.com/in/josehenriquepg/",

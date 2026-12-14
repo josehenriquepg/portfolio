@@ -132,7 +132,7 @@ function App() {
               {light ? <Moon size={20} /> : <Sun size={20} />}
             </button>
             <a
-              download
+              download={d.resume}
               href={d.resume}
               className="btn small"
               aria-label={u.resume}

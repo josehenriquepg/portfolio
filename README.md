@@ -36,7 +36,7 @@ Os dados do portfólio ficam em [src/data/portfolioData.ts](src/data/portfolioDa
 | Projetos | `projects`, incluindo `image`, `code` e `demo` |
 | Contato | `email`, `github`, `linkedin` e `whatsapp`. Links vazios ficam ocultos. |
 | Foto | Adicione `public/foto.jpg` e defina `photo` como `"foto.jpg"`. Deixe o campo vazio para exibir o cartão JSON. |
-| Currículo | Substitua [public/Curriculo.pdf](public/Curriculo.pdf). Se mudar o nome do arquivo, atualize `resume`. |
+| Currículo | Substitua [public/Jose-Henrique-Dev-Curriculo.pdf](public/Jose-Henrique-Dev-Curriculo.pdf). Se mudar o nome do arquivo, atualize `resume`. |
 
 O PDF é independente dos textos do site. As cores e os estilos ficam em [src/style.css](src/style.css), e o ícone da aba fica em [public/favicon.svg](public/favicon.svg).
 
