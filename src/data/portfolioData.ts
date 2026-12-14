@@ -126,11 +126,8 @@ export const data = {
     },
     {
       "name": "Gestor financeiro",
-      "description": "Aplicação web para organizar as finanças pessoais em uma interface desenvolvida com React e TypeScript.",
-      "tags": [
-        "React",
-        "TypeScript"
-      ],
+      "description": "Aplicação para importar extratos, acompanhar o orçamento mensal e reunir contas, cartões e investimentos. A interface em React consome uma API REST em Java com Spring Boot e PostgreSQL.",
+      "tags": ["Java 21", "Spring Boot 4", "PostgreSQL", "React", "TypeScript"],
       "image": "",
       "code": "https://github.com/josehenriquepg/financial-manager",
       "demo": ""
