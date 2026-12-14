@@ -47,4 +47,4 @@ npm run build
 npm run preview
 ```
 
-O primeiro comando verifica os tipos com o TypeScript e gera os arquivos estáticos em `dist/`. O segundo serve essa versão localmente para revisão. Para publicar no GitHub Pages, use o conteúdo de `dist/`. O Vite está configurado com caminhos relativos para funcionar em `/portfolio/`.
+O primeiro comando verifica os tipos com o TypeScript e gera os arquivos estáticos em `dist/`. O segundo serve essa versão localmente para revisão. A cada push na branch `main`, o [GitHub Actions](https://github.com/josehenriquepg/portfolio/actions/workflows/pages.yml) executa o build e publica `dist/` no GitHub Pages. O Vite está configurado com caminhos relativos para funcionar em `/portfolio/`.
