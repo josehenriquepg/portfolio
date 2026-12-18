@@ -8,6 +8,7 @@ export type Language = keyof typeof languages;
 export type ProjectImage = { src: string; labels: Record<Language, string> };
 
 const pt = {
+  technical: { button: "Detalhes técnicos", architecture: "Arquitetura e fluxo", decisions: "Decisões técnicas", challenges: "Desafios e soluções" },
   gallery: { open: "Ampliar imagem", close: "Fechar", prev: "Imagem anterior", next: "Próxima imagem" },
   language: "Idioma",
   profile: {
@@ -120,6 +121,11 @@ const pt = {
   projects: [
     {
       name: "Serviço de empréstimos",
+      details: {
+        architecture: "A rota /customer-loans recebe JSON. O handler em Go decodifica os dados em CustomerRequest e chama getAvailableLoans, que devolve as modalidades e suas taxas.",
+        decisions: "Separar a elegibilidade do HTTP permite verificar as regras sem iniciar o servidor. As structs definem os campos de entrada e saída.",
+        challenges: "As faixas de renda se sobrepõem. Com renda de R$ 5.000, uma pessoa de 29 anos de SP atende às três regras. Cada modalidade é avaliada separadamente para preservar todas as opções.",
+      },
       description:
         "Serviço em Go que aplica regras de elegibilidade para identificar quais modalidades de empréstimo estão disponíveis para uma pessoa.",
       tags: ["Go", "Regras de negócio"],
@@ -129,6 +135,11 @@ const pt = {
     },
     {
       name: "Gestor financeiro",
+      details: {
+        architecture: "A interface em React e TypeScript envia o extrato para uma API REST em Java 21 e Spring Boot. O usuário revisa os lançamentos antes de confirmar a gravação no PostgreSQL.",
+        decisions: "A importação separa a leitura do arquivo da atualização do saldo. Essa divisão permite revisar categorias, duplicatas e transferências entre contas próprias sem alterar os dados da conta.",
+        challenges: "Os bancos exportam arquivos CSV com formatos diferentes. O leitor aceita UTF-8 e Windows-1252 e reconhece vírgula, ponto e vírgula ou tabulação como separador.",
+      },
       description:
         "Aplicação para importar extratos, acompanhar o orçamento mensal e reunir contas, cartões e investimentos. A interface em React consome uma API REST em Java com Spring Boot e PostgreSQL.",
       tags: ["Java 21", "Spring Boot 4", "PostgreSQL", "React", "TypeScript"],
@@ -143,6 +154,11 @@ const pt = {
     },
     {
       name: "Cadastro de clientes",
+      details: {
+        architecture: "O menu no terminal lê as respostas com Scanner. A aplicação organiza os campos em um Map, valida os dados e grava cada cadastro em um arquivo de texto com Java IO.",
+        decisions: "Arquivos locais mantêm os cadastros entre sessões sem exigir um banco de dados. Em troca, a busca precisa ler os arquivos a cada consulta.",
+        challenges: "Para pesquisar por nome, e-mail ou idade com um único termo, a aplicação filtra os arquivos de cadastro pelo padrão do nome e lê as linhas com BufferedReader. A comparação ignora maiúsculas e minúsculas.",
+      },
       description:
         "Aplicação de terminal para manter uma lista de clientes entre sessões, sem depender de um servidor de banco de dados.",
       tags: ["Java", "Collections", "Java IO"],
@@ -160,6 +176,7 @@ export type Portfolio = typeof pt;
 
 const en: Portfolio = {
   ...pt,
+  technical: { button: "Technical details", architecture: "Architecture and flow", decisions: "Technical decisions", challenges: "Challenges and solutions" },
   gallery: { open: "Enlarge image", close: "Close", prev: "Previous image", next: "Next image" },
   language: "Language",
   profile: {
@@ -238,6 +255,11 @@ const en: Portfolio = {
   projects: [
     {
       ...pt.projects[0],
+      details: {
+        architecture: "The /customer-loans endpoint accepts JSON. The Go handler decodes it into CustomerRequest and calls getAvailableLoans to determine loan types and interest rates.",
+        decisions: "Keeping eligibility logic separate from HTTP makes it possible to check the rules without starting a server. Go structs define the request and response fields.",
+        challenges: "Income brackets overlap. A 29-year-old applicant from São Paulo earning R$5,000 qualifies for all three loan types. The function checks each type independently so the response includes every match.",
+      },
       name: "Loan eligibility service",
       description:
         "A Go service that applies eligibility rules to determine which types of loans an applicant qualifies for.",
@@ -245,12 +267,22 @@ const en: Portfolio = {
     },
     {
       ...pt.projects[1],
+      details: {
+        architecture: "The React and TypeScript interface sends a statement to a REST API built with Java 21 and Spring Boot. Users review transactions before saving them to PostgreSQL.",
+        decisions: "Parsing a statement and updating account balances are separate steps. Users can check categories, duplicates and transfers between their own accounts without changing the balance.",
+        challenges: "Banks export CSV files in different formats. The parser supports UTF-8 and Windows-1252, with commas, semicolons or tabs as delimiters.",
+      },
       name: "Personal finance manager",
       description:
         "Import bank statements, track monthly budgets and manage accounts, cards and investments in one place. The React interface connects to a Java REST API built with Spring Boot and PostgreSQL.",
     },
     {
       ...pt.projects[2],
+      details: {
+        architecture: "The command-line menu reads answers with Scanner. The application groups fields in a Map, validates the input and writes each record to a text file using Java IO.",
+        decisions: "Local files keep records available between sessions without a database server. The trade-off is that each search has to read the files again.",
+        challenges: "One search term can match a name, email address or age. The CLI filters files by naming pattern, reads their lines with BufferedReader and compares fields without regard to case.",
+      },
       name: "Customer registry",
       description:
         "A Java command-line application that stores customer records in local files between sessions, without a database server.",

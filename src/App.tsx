@@ -1,6 +1,6 @@
 import { ProjectGallery } from "./ProjectGallery.tsx";
-import { useState, useEffect } from "react";
-import { Globe, ChevronDown } from "lucide-react";
+import { useState, useEffect, useId, useRef } from "react";
+import { Globe, ChevronDown, Network, GitBranch, Wrench } from "lucide-react";
 import {
   CodeXml,
   Sun,
@@ -29,7 +29,7 @@ import {
   ArrowUp,
   type LucideIcon,
 } from "lucide-react";
-import { portfolios, languages, type Language } from "./data/portfolioData.ts";
+import { portfolios, languages, type Language, type Portfolio } from "./data/portfolioData.ts";
 import { ProfileCard } from "./ProfileCard.tsx";
 
 function Link({
@@ -80,6 +80,67 @@ function Heading({ title, icon: Icon }: { title: string; icon: LucideIcon }) {
     </h2>
   );
 }
+function ProjectDetails({ project, data }: {
+  project: Portfolio["projects"][number];
+  data: Portfolio;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const title = useId();
+  const sections = [
+    ["architecture", Network],
+    ["decisions", GitBranch],
+    ["challenges", Wrench],
+  ] as const;
+
+  return (
+    <>
+      <button
+        className="link text-sm"
+        aria-haspopup="dialog"
+        aria-label={data.technical.button + " · " + project.name}
+        onClick={() => dialog.current?.showModal()}
+      >
+        <Network size={16} />
+        {data.technical.button}
+      </button>
+      <dialog
+        ref={dialog}
+        aria-labelledby={title}
+        className="m-auto max-h-[88dvh] w-[min(92vw,38rem)] overflow-y-auto overscroll-contain rounded-2xl border border-[var(--line)] bg-[var(--card)] text-[var(--fg)] backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+        onClick={event => {
+          if (event.target === event.currentTarget) dialog.current?.close();
+        }}
+      >
+        <div className="text-left">
+          <div className="sticky top-0 flex items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--card)] px-5 py-4 sm:px-7">
+            <div>
+              <div className="accent text-xs font-medium">{data.technical.button}</div>
+              <h3 id={title}>{project.name}</h3>
+            </div>
+            <button className="p-2" aria-label={data.gallery.close} onClick={() => dialog.current?.close()}>
+              <X size={20} />
+            </button>
+          </div>
+          <div className="space-y-5 p-5 sm:p-7">
+            {sections.map(([key, Icon]) => (
+              <div key={key}>
+                <h4 className="mb-1 flex items-center gap-2 text-base font-semibold">
+                  <Icon className="accent" size={18} />
+                  {data.technical[key]}
+                </h4>
+                <p>{project.details[key]}</p>
+              </div>
+            ))}
+            <a className="btn primary" href={project.code} target="_blank" rel="noopener noreferrer">
+              <Github size={18} />{data.ui.code}
+            </a>
+          </div>
+        </div>
+      </dialog>
+    </>
+  );
+}
+
 export function App({ lang }: { lang: Language }) {
   const d = portfolios[lang];
   const u = d.ui;
@@ -334,6 +395,7 @@ export function App({ lang }: { lang: Language }) {
                     <Tags items={p.tags} />
                     <div className="mt-3 flex flex-wrap justify-between gap-3 text-sm">
                       <Link href={p.code} label={u.code} icon={Github} />
+                      <ProjectDetails project={p} data={d} />
                       <Link href={p.demo} label={u.demo} icon={ExternalLink} />
                     </div>
                   </div>
