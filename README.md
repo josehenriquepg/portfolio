@@ -38,7 +38,15 @@ Os dados do portfólio ficam em [src/data/portfolioData.ts](src/data/portfolioDa
 | Foto | Adicione `public/foto.jpg` e defina `photo` como `"foto.jpg"`. Deixe o campo vazio para exibir o cartão JSON. |
 | Currículo | Substitua [public/Jose-Henrique-Dev-Curriculo.pdf](public/Jose-Henrique-Dev-Curriculo.pdf). Se mudar o nome do arquivo, atualize `resume`. |
 
-O PDF é independente dos textos do site. As cores e os estilos ficam em [src/style.css](src/style.css), e o ícone da aba fica em [public/favicon.svg](public/favicon.svg).
+A versão em inglês usa [public/Jose-Henrique-Dev-Resume.pdf](public/Jose-Henrique-Dev-Resume.pdf). Atualize os dois PDFs separadamente. As cores e os estilos ficam em [src/style.css](src/style.css), e o ícone da aba fica em [public/favicon.svg](public/favicon.svg).
+
+## Idiomas e compartilhamento
+
+A página inicial usa a preferência salva no navegador e, na primeira visita, o idioma do navegador. O padrão é português para idiomas sem tradução. Para compartilhar uma versão específica, use `pt.html` ou `en.html`. O seletor mantém a seção da URL e grava a escolha em `portfolio.language`.
+
+Edite os objetos `pt` e `en` em `src/data/portfolioData.ts`. Mantenha os projetos, experiências e categorias na mesma ordem nos dois idiomas. Os links e as tecnologias em comum vêm de `pt`.
+
+O Vite pré-renderiza o conteúdo e gera os metadados, incluindo Open Graph e dados estruturados. As imagens `public/share-pt-BR.png` e `public/share-en.png` têm 1200 × 630 pixels. Se mudar de domínio, ajuste `site`, os PDFs, `public/sitemap.xml` e `public/robots.txt`. No GitHub Pages, o arquivo robots.txt só tem efeito na raiz do domínio. O sitemap pode ser enviado diretamente ao Search Console.
 
 ## Validar e gerar a versão de produção
 

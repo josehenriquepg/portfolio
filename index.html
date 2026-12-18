@@ -4,6 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "light") document.documentElement.classList.add("light");
+      } catch {}
+    </script>
+    <script>
+      let preferred;
+      try { preferred = localStorage.getItem("portfolio.language"); } catch {}
+      const english = preferred ? preferred === "en" : /^en\b/i.test(navigator.language);
+      if (english) location.replace("en.html" + location.search + location.hash);
+    </script>
   </head>
   <body>
     <div id="root"></div>
