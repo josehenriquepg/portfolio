@@ -8,6 +8,7 @@ export type Language = keyof typeof languages;
 export type ProjectImage = { src: string; labels: Record<Language, string> };
 
 const pt = {
+  reading: { home: "Início", scroll: "Rolagem da página", copy: "Copiar JSON", copied: "JSON copiado!", error: "Não foi possível copiar o JSON." },
   technical: { button: "Detalhes técnicos", architecture: "Arquitetura e fluxo", decisions: "Decisões técnicas", challenges: "Desafios e soluções" },
   gallery: { open: "Ampliar imagem", close: "Fechar", prev: "Imagem anterior", next: "Próxima imagem" },
   language: "Idioma",
@@ -176,6 +177,7 @@ export type Portfolio = typeof pt;
 
 const en: Portfolio = {
   ...pt,
+  reading: { home: "Home", scroll: "Page scroll", copy: "Copy JSON", copied: "JSON copied!", error: "Could not copy JSON." },
   technical: { button: "Technical details", architecture: "Architecture and flow", decisions: "Technical decisions", challenges: "Challenges and solutions" },
   gallery: { open: "Enlarge image", close: "Close", prev: "Previous image", next: "Next image" },
   language: "Language",

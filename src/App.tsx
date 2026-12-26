@@ -1,6 +1,9 @@
+import { LanguageMenu } from "./LanguageMenu.tsx";
+import { ReadingRail } from "./ReadingRail.tsx";
+import { usePortfolioMotion } from "./usePortfolioMotion.ts";
 import { ProjectGallery } from "./ProjectGallery.tsx";
 import { useState, useEffect, useId, useRef } from "react";
-import { Globe, ChevronDown, Network, GitBranch, Wrench } from "lucide-react";
+import { Network, GitBranch, Wrench } from "lucide-react";
 import {
   CodeXml,
   Sun,
@@ -26,7 +29,6 @@ import {
   Copy,
   Check,
   MessageCircle,
-  ArrowUp,
   type LucideIcon,
 } from "lucide-react";
 import { portfolios, languages, type Language, type Portfolio } from "./data/portfolioData.ts";
@@ -106,7 +108,7 @@ function ProjectDetails({ project, data }: {
       <dialog
         ref={dialog}
         aria-labelledby={title}
-        className="m-auto max-h-[88dvh] w-[min(92vw,38rem)] overflow-y-auto overscroll-contain rounded-2xl border border-[var(--line)] bg-[var(--card)] text-[var(--fg)] backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+        className="technical-dialog m-auto max-h-[88dvh] w-[min(92vw,38rem)] overflow-y-auto overscroll-contain rounded-2xl border border-[var(--line)] bg-[var(--card)] text-[var(--fg)] backdrop:bg-black/70 backdrop:backdrop-blur-sm"
         onClick={event => {
           if (event.target === event.currentTarget) dialog.current?.close();
         }}
@@ -144,46 +146,7 @@ function ProjectDetails({ project, data }: {
 export function App({ lang }: { lang: Language }) {
   const d = portfolios[lang];
   const u = d.ui;
-  const [active, setActive] = useState("");
-  useEffect(() => {
-    const sections = Array.from(document.querySelectorAll("main section[id]"));
-    const update = () => {
-      const current = sections.filter(
-        (el) => el.getBoundingClientRect().top <= innerHeight * 0.35,
-      );
-      const last = current.at(-1);
-      const id =
-        last?.id === "stack" &&
-        last.getBoundingClientRect().top ===
-          document.getElementById("sobre")?.getBoundingClientRect().top &&
-        location.hash !== "#stack"
-          ? "sobre"
-          : last?.id;
-      setActive(
-        innerHeight + scrollY >= document.documentElement.scrollHeight - 2
-          ? "contato"
-          : id || "",
-      );
-    };
-    update();
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries)
-        if (entry.isIntersecting) {
-          entry.target.classList.add("entered");
-          observer.unobserve(entry.target);
-        }
-    });
-    sections.slice(1).forEach((el) => observer.observe(el));
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    window.addEventListener("hashchange", update);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-      window.removeEventListener("hashchange", update);
-    };
-  }, []);
+  const active = usePortfolioMotion();
   function switchLanguage(next: Language) {
     try {
       localStorage.setItem("portfolio.language", next);
@@ -218,6 +181,7 @@ export function App({ lang }: { lang: Language }) {
   }
   return (
     <>
+      <div className="depth-grid" aria-hidden="true" />
       <header
         onKeyDown={(e) => {
           if (e.key === "Escape") setOpen(false);
@@ -245,23 +209,7 @@ export function App({ lang }: { lang: Language }) {
             ))}
           </nav>
           <div className="flex items-center gap-3 sm:gap-5">
-            <label className="language">
-              <Globe size={16} />
-              {lang === "en" ? "EN" : "PT-BR"}
-              <ChevronDown size={14} />
-              <select
-                aria-label={d.language}
-                value={lang}
-                onChange={(e) => switchLanguage(e.target.value as Language)}
-              >
-                <option lang="pt-BR" value="pt-BR">
-                  Português (Brasil)
-                </option>
-                <option lang="en" value="en">
-                  English
-                </option>
-              </select>
-            </label>
+            <LanguageMenu lang={lang} label={d.language} onChange={switchLanguage} />
             <button aria-label={u.theme} onClick={toggleTheme}>
               {light ? <Moon size={20} /> : <Sun size={20} />}
             </button>
@@ -285,7 +233,7 @@ export function App({ lang }: { lang: Language }) {
           </div>
         </div>
       </header>
-      <main className="wrap" onClick={() => setOpen(false)}>
+      <main id="portfolio" className="wrap" onClick={() => setOpen(false)}>
         <section id="inicio" className="hero">
           <div>
             <span className="status">
@@ -331,31 +279,34 @@ export function App({ lang }: { lang: Language }) {
             <ProfileCard data={d} />
           )}
         </section>
-        <div className="split grid gap-12 md:grid-cols-2 lg:gap-24">
-          <section id="sobre">
+        <section id="sobre">
+          <div className="about-copy">
             <Heading title={d.aboutTitle} icon={UserRound} />
             {d.about.map((text) => (
               <p key={text} className="mb-4">
                 {text}
               </p>
             ))}
-          </section>
-          <section id="stack">
+          </div>
+          <div className="about-stack">
+            <span id="stack" aria-hidden="true" />
             <Heading title={d.stackTitle} icon={Layers3} />
-            {d.stack.map(({ name, items }, i) => {
-              const Icon = [Server, Monitor, Database][i] ?? Boxes;
-              return (
-                <div className="mb-6" key={name}>
-                  <h3 className="mb-3 flex items-center gap-2">
-                    <Icon size={18} className="accent" />
-                    {name}
-                  </h3>
-                  <Tags items={items} />
-                </div>
-              );
-            })}
-          </section>
-        </div>
+            <div className="stack-grid">
+              {d.stack.map(({ name, items }, i) => {
+                const Icon = [Server, Monitor, Database][i] ?? Boxes;
+                return (
+                  <div className="stack-card" key={name}>
+                    <h3 className="mb-3 flex items-center gap-2">
+                      <Icon size={18} className="accent" />
+                      {name}
+                    </h3>
+                    <Tags items={items} />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
         <section id="experiencia">
           <Heading icon={BriefcaseBusiness} title={d.experienceTitle} />
           <ol>
@@ -375,7 +326,7 @@ export function App({ lang }: { lang: Language }) {
         </section>
         <section id="projetos">
           <Heading icon={FolderGit2} title={d.projectsTitle} />
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="project-grid">
             {d.projects.map((p, i) => {
               const Icon = [Workflow, Boxes, ChartNoAxesCombined][i] ?? CodeXml;
               return (
@@ -421,11 +372,9 @@ export function App({ lang }: { lang: Language }) {
         </section>
         <footer className="flex items-center justify-between gap-5 py-7 text-sm">
           © {new Date().getFullYear()} {d.name}. {u.rights}
-          <a href="#inicio" aria-label={u.top}>
-            <ArrowUp />
-          </a>
         </footer>
       </main>
+      <ReadingRail data={d} active={active} />
     </>
   );
 }
