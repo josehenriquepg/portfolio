@@ -154,16 +154,20 @@ const pt = {
       demo: "",
     },
     {
-      name: "Cadastro de clientes",
+      name: "Sistema de Gestão para Petshop (Full-Stack)",
       details: {
-        architecture: "O menu no terminal lê as respostas com Scanner. A aplicação organiza os campos em um Map, valida os dados e grava cada cadastro em um arquivo de texto com Java IO.",
-        decisions: "Arquivos locais mantêm os cadastros entre sessões sem exigir um banco de dados. Em troca, a busca precisa ler os arquivos a cada consulta.",
-        challenges: "Para pesquisar por nome, e-mail ou idade com um único termo, a aplicação filtra os arquivos de cadastro pelo padrão do nome e lê as linhas com BufferedReader. A comparação ignora maiúsculas e minúsculas.",
+        architecture: "Uma SPA em React, TypeScript e Tailwind CSS consome a API REST em Java 21 e Spring Boot 4. O PostgreSQL armazena os cadastros e a agenda, com migrações versionadas pelo Flyway.",
+        decisions: "A autenticação stateless usa JWT HS256, senhas com hash PBKDF2 e perfis ADMIN e ATENDENTE. Logout e troca de senha revogam tokens. O agendamento preserva preço e duração históricos e a API retorna erros em application/problem+json (RFC 7807).",
+        challenges: "Para evitar reservas simultâneas acima da capacidade, uma transação bloqueia a linha de controle da agenda no PostgreSQL. A verificação de intervalos e a gravação ocorrem sob o mesmo bloqueio, inclusive com várias instâncias da API.",
       },
-      description:
-        "Aplicação de terminal para manter uma lista de clientes entre sessões, sem depender de um servidor de banco de dados.",
-      tags: ["Java", "Collections", "Java IO"],
+      description: "Sistema web para gestão de tutores, pets e serviços, com agenda que controla a capacidade simultânea e dashboard de operação diária.",
+      tags: ["Java 21", "Spring Boot", "PostgreSQL", "Flyway", "Spring Security (JWT)", "React", "TypeScript", "Tailwind CSS"],
       image: "",
+      images: [
+        { src: "petshop-dashboard.png", labels: { "pt-BR": "Dashboard", en: "Dashboard" } },
+        { src: "petshop-tutores.png", labels: { "pt-BR": "Tutores", en: "Owners" } },
+        { src: "petshop-pets.png", labels: { "pt-BR": "Pets", en: "Pets" } },
+      ] satisfies ProjectImage[],
       code: "https://github.com/josehenriquepg/sistema-de-cadastro",
       demo: "",
     },
@@ -280,14 +284,13 @@ const en: Portfolio = {
     },
     {
       ...pt.projects[2],
+      name: "Petshop Management System (Full-Stack)",
       details: {
-        architecture: "The command-line menu reads answers with Scanner. The application groups fields in a Map, validates the input and writes each record to a text file using Java IO.",
-        decisions: "Local files keep records available between sessions without a database server. The trade-off is that each search has to read the files again.",
-        challenges: "One search term can match a name, email address or age. The CLI filters files by naming pattern, reads their lines with BufferedReader and compares fields without regard to case.",
+        architecture: "A React, TypeScript and Tailwind CSS SPA consumes a Java 21 and Spring Boot 4 REST API. PostgreSQL stores records and appointments, with versioned Flyway migrations.",
+        decisions: "Stateless authentication uses HS256 JWTs, PBKDF2 password hashes and ADMIN and ATENDENTE roles. Logout and password changes revoke tokens. Appointments retain historical prices and durations, and API errors use application/problem+json (RFC 7807).",
+        challenges: "A transaction locks the schedule control row in PostgreSQL to prevent concurrent bookings from exceeding capacity. Interval checks and writes share the same lock across API instances.",
       },
-      name: "Customer registry",
-      description:
-        "A Java command-line application that stores customer records in local files between sessions, without a database server.",
+      description: "A web application for managing pet owners, pets and services, with capacity-aware scheduling and a daily operations dashboard.",
     },
   ],
   contactTitle: "Let’s talk",
